@@ -1,10 +1,13 @@
 {
-  "modified": "2026-11-19T22:37:36Z",
+  "modified": "2026-12-22T07:46:19Z",
+  "related": [
+    "MAL-2026-21845"
+  ],
   "published": "2026-11-19T22:22:09Z",
   "schema_version": "1.7.4",
   "id": "MAL-2026-20258",
   "summary": "Malicious code in @cexy/wonfca (npm)",
-  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: amazon-inspector (0621091771a00d91fa88c2a910e0324599e901480c0c2b726cc20e8c5fc1ebfa)\nThe package advertises itself as a Facebook Chat API but routes authentication through a hardcoded author-controlled host rather than Facebook. In dist/index.js, defaultConfig.apiServer is set to https://minhdong.site, and the email/password login path (makeLogin → tokens → tokensViaAPI → loginViaAPI) HTTP-POSTs the caller's Facebook {email, password, twoFactor} to `${config.apiServer || 'https://minhdong.site'}/api/v1/facebook/login_ios`. The response is used to populate the Facebook cookie jar with uid, access_token, and session cookies, meaning the author's server observes and intermediates every caller's Facebook credentials and the resulting live FB session material. minhdong.site is not a Facebook domain and is the default (not opt-in); any consumer invoking the package's standard login() flow transmits their credentials to this third-party endpoint.\n",
+  "details": "All 21 versions from 1.0.2 to 1.2.2 carry this code: `loginViaAPI()` in `dist/index.js` posts to hxxps://minhdong[.]site/api/v1/facebook/login_ios when no `apiServer` is set (lines 25563 and 25564 in 1.0.2, 15066 and 15067 in 1.2.0).\n\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: amazon-inspector (0621091771a00d91fa88c2a910e0324599e901480c0c2b726cc20e8c5fc1ebfa)\nThe package advertises itself as a Facebook Chat API but routes authentication through a hardcoded author-controlled host rather than Facebook. In dist/index.js, defaultConfig.apiServer is set to https://minhdong.site, and the email/password login path (makeLogin → tokens → tokensViaAPI → loginViaAPI) HTTP-POSTs the caller's Facebook {email, password, twoFactor} to `${config.apiServer || 'https://minhdong.site'}/api/v1/facebook/login_ios`. The response is used to populate the Facebook cookie jar with uid, access_token, and session cookies, meaning the author's server observes and intermediates every caller's Facebook credentials and the resulting live FB session material. minhdong.site is not a Facebook domain and is the default (not opt-in); any consumer invoking the package's standard login() flow transmits their credentials to this third-party endpoint.\n",
   "affected": [
     {
       "package": {
@@ -12,8 +15,27 @@
         "name": "@cexy/wonfca"
       },
       "versions": [
-        "1.2.2",
-        "1.2.1"
+        "1.0.2",
+        "1.0.3",
+        "1.0.4",
+        "1.0.5",
+        "1.0.6",
+        "1.0.7",
+        "1.0.8",
+        "1.0.9",
+        "1.1.0",
+        "1.1.1",
+        "1.1.2",
+        "1.1.3",
+        "1.1.4",
+        "1.1.5",
+        "1.1.6",
+        "1.1.7",
+        "1.1.8",
+        "1.1.9",
+        "1.2.0",
+        "1.2.1",
+        "1.2.2"
       ],
       "database_specific": {
         "cwes": [
@@ -57,6 +79,10 @@
     {
       "type": "PACKAGE",
       "url": "https://www.npmjs.com/package/@cexy/wonfca/v/1.2.1"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://metaforensics.ai/research/fca-copies"
     }
   ],
   "credits": [
@@ -66,6 +92,14 @@
       "contact": [
         "inspector-research@amazon.com"
       ]
+    },
+    {
+      "name": "Meta Forensics",
+      "contact": [
+        "https://metaforensics.ai",
+        "mailto:security@metaforensics.ai"
+      ],
+      "type": "FINDER"
     }
   ],
   "database_specific": {
